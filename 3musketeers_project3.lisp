@@ -130,8 +130,12 @@
 
 (defun list-flatten (lst)
   (cond ((equal lst nil) nil)
-        ((atom (car lst)) (cons (car lst) (list-flatten (cdr lst))))
-        (t (my-append (list-flatten (car lst)) (list-flatten (cdr lst))))))
+        ((equal (car lst) nil)
+         (list-flatten (cdr lst)))
+        ((atom (car lst))
+         (cons (car lst) (list-flatten (cdr lst))))
+        (t (my-append (list-flatten (car lst))
+                      (list-flatten (cdr lst))))))
 
 (defun remove-dups-helper (lst seen)
   (cond ((equal lst nil) nil)

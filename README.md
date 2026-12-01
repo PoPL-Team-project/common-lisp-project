@@ -1,4 +1,21 @@
-# common-lisp-project
+# Project 3 – Functional Programming with Common Lisp
+
+## Team Information
+
+Team Name: 3musketeers
+
+Team Members:
+- Nathan Kauffman
+- Matthew Hanna
+- Rebeca Soto
+
+## Program Structure
+
+The project is divided into five functional components: set operations, Boolean logic, recursive list processing, merge sort, and the Student Course Analyzer.
+
+All function implementations and helper functions are contained in `3musketeers_project3.lisp`. The implementations use recursion and avoid modifying existing data. Functions reuse previously implemented functions where appropriate to reduce code duplication. For example, the Student Course Analyzer uses `set-intersection` to determine which courses two students have in common.
+
+The `tests.lisp` file loads the main implementation and executes automated tests. Each test displays the function being tested, input values, expected result, actual result, and pass or fail status. A summary of the results is displayed after all tests have completed.
 
 Implementations of 18 functional programming functions in Common Lisp, written with recursion (no loops and no built-in list helpers like `append`, `reverse`, or `remove-duplicates`).
 
