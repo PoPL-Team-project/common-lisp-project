@@ -138,6 +138,7 @@ The student list always comes **first**, then the student ID(s).
 Notes:
 - `student-average` returns an exact fraction when the average is not a whole number, for example `175/2`. Use `(float (student-average *students* 101))` to get a decimal.
 - `student-average` on a student ID that is not in the list causes a division-by-zero error, because that student has no grades.
+- **Known limitation:** because of this error, `tests.lisp` does not test `student-average` with an unknown student ID. That case crashes with a divide-by-zero error, which would stop the test run before the remaining tests and the summary are printed.
 
 ### Boolean logic
 
