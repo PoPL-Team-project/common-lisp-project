@@ -78,6 +78,20 @@
 (run-test "list-flatten" '((1 (2 (3 4)))) '(1 2 3 4) (list-flatten '(1 (2 (3 4)))))
 (run-test "list-flatten (deep)" '((((a) b) (c (d)))) '(a b c d) (list-flatten '(((a) b) (c (d)))))
 (run-test "list-flatten (empty)" '(()) nil (list-flatten '()))
+(run-test "list-flatten (empty sublist)"
+          '((1 () 2))
+          '(1 2)
+          (list-flatten '(1 () 2)))
+
+(run-test "list-flatten (all empty sublists)"
+          '((() ()))
+          nil
+          (list-flatten '(() ())))
+
+(run-test "list-flatten (nested empty sublist)"
+          '((1 (2 () 3)))
+          '(1 2 3)
+          (list-flatten '(1 (2 () 3))))
 
 (run-test "list-remove-duplicates" '((1 2 2 3 1)) '(1 2 3) (list-remove-duplicates '(1 2 2 3 1)))
 (run-test "list-remove-duplicates (all same)" '((5 5 5)) '(5) (list-remove-duplicates '(5 5 5)))
