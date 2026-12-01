@@ -107,4 +107,53 @@
 (run-test "merge-sort (duplicates)" '((3 1 2 3 1) #'<) '(1 1 2 3 3) (merge-sort '(3 1 2 3 1) #'<))
 (run-test "merge-sort (empty)" '(() #'<) nil (merge-sort '() #'<))
 
+;; ---------- Set operations ----------
+
+(run-test "set-member (found)" '((1 2 3) 2) t (set-member '(1 2 3) 2))
+(run-test "set-member (not found)" '((1 2 3) 5) nil (set-member '(1 2 3) 5))
+(run-test "set-member (symbol)" '((a b c) c) t (set-member '(a b c) 'c))
+(run-test "set-member (empty set)" '(() 1) nil (set-member '() 1))
+
+(run-test "set-union (overlap)" '((1 2 3) (2 3 4)) '(1 2 3 4) (set-union '(1 2 3) '(2 3 4)))
+(run-test "set-union (disjoint)" '((1 2) (3 4)) '(1 2 3 4) (set-union '(1 2) '(3 4)))
+(run-test "set-union (first empty)" '(() (1 2)) '(1 2) (set-union '() '(1 2)))
+(run-test "set-union (both empty)" '(() ()) nil (set-union '() '()))
+
+(run-test "set-intersection (overlap)" '((1 2 3) (2 3 4)) '(2 3) (set-intersection '(1 2 3) '(2 3 4)))
+(run-test "set-intersection (disjoint)" '((1 2) (3 4)) nil (set-intersection '(1 2) '(3 4)))
+(run-test "set-intersection (identical)" '((a b) (a b)) '(a b) (set-intersection '(a b) '(a b)))
+(run-test "set-intersection (empty)" '(() (1 2)) nil (set-intersection '() '(1 2)))
+
+(run-test "set-diff (overlap)" '((1 2 3) (2 3 4)) '(1) (set-diff '(1 2 3) '(2 3 4)))
+(run-test "set-diff (order matters)" '((2 3 4) (1 2 3)) '(4) (set-diff '(2 3 4) '(1 2 3)))
+(run-test "set-diff (identical)" '((1 2 3) (1 2 3)) nil (set-diff '(1 2 3) '(1 2 3)))
+(run-test "set-diff (second empty)" '((1 2) ()) '(1 2) (set-diff '(1 2) '()))
+
+(run-test "set-symmetric-diff (overlap)" '((1 2 3) (2 3 4)) '(1 4) (set-symmetric-diff '(1 2 3) '(2 3 4)))
+(run-test "set-symmetric-diff (disjoint)" '((1 2) (3 4)) '(1 2 3 4) (set-symmetric-diff '(1 2) '(3 4)))
+(run-test "set-symmetric-diff (identical)" '((1 2) (1 2)) nil (set-symmetric-diff '(1 2) '(1 2)))
+(run-test "set-symmetric-diff (one empty)" '((1 2) ()) '(1 2) (set-symmetric-diff '(1 2) '()))
+
+;; ---------- Student records ----------
+;; Each student: (id (course grade) (course grade) ...)
+
+(defparameter *test-students*
+  '((101 (cs101 90) (ma201 80))
+    (102 (cs101 70) (ph100 91))
+    (103 (ma201 85) (cs101 95) (ph100 76))
+    (104 (bi110 88))))
+
+(run-test "get-student-courses (two courses)" '(*test-students* 101) '(cs101 ma201) (get-student-courses *test-students* 101))
+(run-test "get-student-courses (three courses)" '(*test-students* 103) '(ma201 cs101 ph100) (get-student-courses *test-students* 103))
+(run-test "get-student-courses (unknown id)" '(*test-students* 999) nil (get-student-courses *test-students* 999))
+
+(run-test "student-average (whole number)" '(*test-students* 101) 85 (student-average *test-students* 101))
+(run-test "student-average (fraction)" '(*test-students* 102) 161/2 (student-average *test-students* 102))
+(run-test "student-average (single course)" '(*test-students* 104) 88 (student-average *test-students* 104))
+
+(run-test "common-courses (one shared)" '(*test-students* 101 102) '(cs101) (common-courses *test-students* 101 102))
+(run-test "common-courses (two shared)" '(*test-students* 101 103) '(cs101 ma201) (common-courses *test-students* 101 103))
+(run-test "common-courses (none shared)" '(*test-students* 102 104) nil (common-courses *test-students* 102 104))
+(run-test "common-courses (unknown id)" '(*test-students* 101 999) nil (common-courses *test-students* 101 999))
+
 (print-summary)
